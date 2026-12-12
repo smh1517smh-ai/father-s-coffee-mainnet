@@ -4,23 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Father's Coffee - قهوة بابا</title>
-<script src="https://sdk.minepi.com/pi-sdk.js"></script>
-<script>
-try{
-  if(window.Pi){ window.Pi.init({version:"2.0", sandbox:false}); }
-}catch(e){ console.log('Pi مش شغال هنا'); }
-</script>
 <style>
 *{box-sizing:border-box;font-family:Tahoma,Arial}
 body{margin:0;background:#F5EFE6;color:#2B1A0E}
-.header{background:#2B1A0E;color:#F5EFE6;text-align:center;padding:20px 10px 16px}
+.header{background:#2B1A0E;color:#F5EFE6;text-align:center;padding:20px 10px}
 .header h1{margin:0;font-size:28px}
 .header p{margin:4px 0 0;font-size:18px;color:#D9B36A}
-.pi{font-size:12px;background:#D9B36A;color:#2B1A0E;display:inline-block;padding:4px 10px;border-radius:20px;margin-top:10px;font-weight:bold}
 .login{margin:14px;background:#fff;border:1px solid #E8DCC8;border-radius:14px;padding:14px;text-align:center}
-.login button{background:#2B1A0E;color:#fff;border:0;padding:12px;width:100%;border-radius:10px;font-size:16px;font-weight:bold}
+.login button{background:#2B1A0E;color:#fff;border:0;padding:12px;width:100%;border-radius:10px;font-size:16px}
 .tabs{display:flex;gap:10px;padding:0 14px}
-.tabs button{flex:1;padding:13px;border:0;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;background:#E8DCC8;color:#2B1A0E}
+.tabs button{flex:1;padding:13px;border:0;border-radius:12px;font-size:16px;font-weight:bold;background:#E8DCC8;color:#2B1A0E}
 .tabs button.active{background:#2B1A0E;color:#F5EFE6}
 .section{padding:14px}
 .card{background:#fff;border:1px solid #E8DCC8;border-radius:16px;padding:14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
@@ -28,49 +21,15 @@ body{margin:0;background:#F5EFE6;color:#2B1A0E}
 .card p{margin:5px 0 0;color:#7A6A58;font-size:13px}
 .price{color:#B48A2F;font-weight:bold;font-size:16px}
 .add{background:#2B1A0E;color:#fff;border:0;padding:8px 14px;border-radius:20px;margin-top:8px}
-.note{text-align:center;color:#7A6A58;font-size:13px}
 .cart{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid #D9B36A;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
 .cart button{background:#2B1A0E;color:#fff;border:0;padding:12px 20px;border-radius:10px;font-weight:bold}
 .hidden{display:none}
 </style>
 </head>
 <body>
-
-<div class="header">
-<h1>Father's Coffee</h1>
-<p>قهوة بابا</p>
-<div class="pi">Pi Mainnet</div>
-</div>
-
-<div class="login">
-<div id="user-name">سجل دخولك عشان تطلب</div>
-<button onclick="login()">تسجيل الدخول عبر Pi</button>
-</div>
-
-<div class="tabs">
-<button id="btn-drinks" class="active" onclick="show('drinks')">☕ ركن المشروبات</button>
-<button id="btn-beans" onclick="show('beans')">🫘 ركن البن - كله فاتح</button>
-</div>
-
+<div class="header"><h1>Father's Coffee</h1><p>قهوة بابا</p></div>
+<div class="login"><div>سجل دخولك عشان تطلب</div><button onclick="alert('الدفع هيتظبط بعدين')">تسجيل الدخول عبر Pi</button></div>
+<div class="tabs"><button id="btn-drinks" class="active" onclick="show('drinks')">☕ ركن المشروبات</button><button id="btn-beans" onclick="show('beans')">🫘 ركن البن - كله فاتح</button></div>
 <div id="drinks" class="section">
-<div class="card"><div><h3>قهوة تركي</h3><p>على السبرتاية - وش مظبوط</p></div><div style="text-align:left"><div class="price">1.5 Pi</div><button class="add" onclick="add('قهوة تركي',1.5)">أضف +</button></div></div>
-<div class="card"><div><h3>توليفة بابا</h3><p>التوليفة الأصلية</p></div><div style="text-align:left"><div class="price">2.0 Pi</div><button class="add" onclick="add('توليفة بابا مشروب',2)">أضف +</button></div></div>
-<div class="card"><div><h3>إسبريسو مزدوج</h3><p>مركز وقوي</p></div><div style="text-align:left"><div class="price">2.0 Pi</div><button class="add" onclick="add('إسبريسو مزدوج',2)">أضف +</button></div></div>
-<div class="card"><div><h3>لاتيه</h3><p>قهوة + لبن</p></div><div style="text-align:left"><div class="price">2.5 Pi</div><button class="add" onclick="add('لاتيه',2.5)">أضف +</button></div></div>
-<div class="card"><div><h3>كابتشينو</h3><p>رغوة مظبوطة</p></div><div style="text-align:left"><div class="price">2.5 Pi</div><button class="add" onclick="add('كابتشينو',2.5)">أضف +</button></div></div>
-<div class="card"><div><h3>موكا</h3><p>قهوة + شوكولاتة</p></div><div style="text-align:left"><div class="price">3.0 Pi</div><button class="add" onclick="add('موكا',3)">أضف +</button></div></div>
-<div class="card"><div><h3>آيس لاتيه</h3><p>ساقع</p></div><div style="text-align:left"><div class="price">2.5 Pi</div><button class="add" onclick="add('آيس لاتيه',2.5)">أضف +</button></div></div>
-<div class="card"><div><h3>شاي</h3><p>شاي مصري</p></div><div style="text-align:left"><div class="price">1.0 Pi</div><button class="add" onclick="add('شاي',1)">أضف +</button></div></div>
-</div>
-
-<div id="beans" class="section hidden">
-<div class="note">كل البن عندنا فاتح - بالثمن - 125 جرام</div><br>
-<div class="card"><div><h3>توليفة بابا - بن</h3><p>التوليفة الأصلية - فاتح</p></div><div style="text-align:left"><div class="price">14 Pi</div><button class="add" onclick="add('توليفة بابا بن',14)">أضف +</button></div></div>
-<div class="card"><div><h3>سادة فاتح</h3><p>ثمن - 125 جرام</p></div><div style="text-align:left"><div class="price">10 Pi</div><button class="add" onclick="add('سادة فاتح',10)">أضف +</button></div></div>
-<div class="card"><div><h3>محوج فاتح</h3><p>ثمن - 125 جرام</p></div><div style="text-align:left"><div class="price">12 Pi</div><button class="add" onclick="add('محوج فاتح',12)">أضف +</button></div></div>
-<div class="card"><div><h3>برازيلي فاتح</h3><p>ثمن - 125 جرام</p></div><div style="text-align:left"><div class="price">15 Pi</div><button class="add" onclick="add('برازيلي فاتح',15)">أضف +</button></div></div>
-<div class="card"><div><h3>كولومبي فاتح</h3><p>ثمن - 125 جرام</p></div><div style="text-align:left"><div class="price">18 Pi</div><button class="add" onclick="add('كولومبي فاتح',18)">أضف +</button></div></div>
-<div class="card"><div><h3>إثيوبي فاتح</h3><p>ثمن - 125 جرام</p></div><div style="text-align:left"><div class="price">20 Pi</div><button class="add" onclick="add('إثيوبي فاتح',20)">أضف +</button></div></div>
-<div class="card"><div><h3>بن يمني فاتح</h3><p>ثمن - 125 جرام - أصلي</p></div><div style="text-align:left"><div class="price">22 Pi</div><button class="add" onclick="add('بن يمني',22)">أضف +</button></div></div>
-<div class="card"><div><h3>بن بالشوكولاتة</h3><p>ثمن - 125 جرام - فاتح</p></div><div style="text-align:left"><div class="price">16 Pi</div><button class="add" onclick="add('بن بالشوكولاتة',16)">أضف +</button></div></div>
-<div class="card"><div><h3>بن بالبندق</h3><p>ثمن - 125 جرام - فاتح</p></div><div style="text-align:left"><div class="price">17 Pi</div><button class="add" onclick="add('بن بالبندق
+<div class="card"><div><h3>قهوة تركي</h3><p>على السبرتاية</p></div><div style="text-align:left"><div class="price">1.5 Pi</div><button class="add" onclick="add('قهوة تركي',1.5)">أضف +</button></div></div>
+<div class="card"><div><h3>توليفة بابا</h3><p>التوليفة الأصلية</p></div><div style="text-align:left"><div class="price">2.0 Pi</div><button class="add" onclick="add('توليفة بابا',2)">
