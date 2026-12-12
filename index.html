@@ -108,3 +108,23 @@ async function payOne(name, price){
 </script>
 </body>
 </html>
+<button onclick="sendReward()" style="padding:12px;background:#6b3f1d;color:white;border-radius:10px">
+Claim 0.1 Test-Pi Reward
+</button>
+
+<script>
+async function sendReward() {
+  const Pi = window.Pi;
+  await Pi.init({ version: "2.0", sandbox: true });
+  await Pi.createPayment({
+    amount: 0.1,
+    memo: "Father's Coffee test reward",
+    metadata: { type: "reward" }
+  }, {
+    onReadyForServerApproval: (id) => console.log(id),
+    onReadyForServerCompletion: (id, txid) => alert("Done! " + txid),
+    onCancel: () => alert("Cancelled"),
+    onError: (e) => alert(e)
+  });
+}
+</script>
