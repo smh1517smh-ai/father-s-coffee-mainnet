@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Father's Coffee - قهوة بابا</title>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
-<script>Pi.init({version:"2.0", sandbox:false});</script>
+<script>
+try{ if(window.Pi){ window.Pi.init({version:"2.0", sandbox:false}); } }catch(e){}
+</script>
 <style>
 *{box-sizing:border-box;font-family:Tahoma,Arial}
 body{margin:0;background:#F5EFE6;color:#2B1A0E}
@@ -55,49 +57,4 @@ body{margin:0;background:#F5EFE6;color:#2B1A0E}
 <div class="card"><div><h3>لاتيه</h3><p>قهوة + لبن</p></div><div style="text-align:left"><div class="price">2.5 Pi</div><button class="add" onclick="add('لاتيه',2.5)">أضف +</button></div></div>
 <div class="card"><div><h3>كابتشينو</h3><p>رغوة مظبوطة</p></div><div style="text-align:left"><div class="price">2.5 Pi</div><button class="add" onclick="add('كابتشينو',2.5)">أضف +</button></div></div>
 <div class="card"><div><h3>موكا</h3><p>قهوة + شوكولاتة</p></div><div style="text-align:left"><div class="price">3.0 Pi</div><button class="add" onclick="add('موكا',3)">أضف +</button></div></div>
-<div class="card"><div><h3>آيس لاتيه</h3><p>ساقع</p></div><div style="text-align:left"><div class="price">2.5 Pi</div><button class="add" onclick="add('آيس لاتيه',2.5)">أضف +</button></div></div>
-<div class="card"><div><h3>شاي</h3><p>شاي مصري</p></div><div style="text-align:left"><div class="price">1.0 Pi</div><button class="add" onclick="add('شاي',1)">أضف +</button></div></div>
-</div>
-
-<div id="beans" class="section hidden">
-<div class="note">كل البن عندنا فاتح - بالثمن - 125 جرام</div><br>
-<div class="card"><div><h3>توليفة بابا - بن</h3><p>التوليفة الأصلية - فاتح</p></div><div style="text-align:left"><div class="price">14 Pi</div><button class="add" onclick="add('توليفة بابا بن',14)">أضف +</button></div></div>
-<div class="card"><div><h3>سادة فاتح</h3><p>ثمن - 125 جرام</p></div><div style="text-align:left"><div class="price">10 Pi</div><button class="add" onclick="add('سادة فاتح',10)">أضف +</button></div></div>
-<div class="card"><div><h3>محوج فاتح</h3><p>ثمن - 125 جرام</p></div><div style="text-align:left"><div class="price">12 Pi</div><button class="add" onclick="add('محوج فاتح',12)">أضف +</button></div></div>
-<div class="card"><div><h3>برازيلي فاتح</h3><p>ثمن - 125 جرام</p></div><div style="text-align:left"><div class="price">15 Pi</div><button class="add" onclick="add('برازيلي فاتح',15)">أضف +</button></div></div>
-<div class="card"><div><h3>كولومبي فاتح</h3><p>ثمن - 125 جرام</p></div><div style="text-align:left"><div class="price">18 Pi</div><button class="add" onclick="add('كولومبي فاتح',18)">أضف +</button></div></div>
-<div class="card"><div><h3>إثيوبي فاتح</h3><p>ثمن - 125 جرام</p></div><div style="text-align:left"><div class="price">20 Pi</div><button class="add" onclick="add('إثيوبي فاتح',20)">أضف +</button></div></div>
-<div class="card"><div><h3>بن يمني فاتح</h3><p>ثمن - 125 جرام - أصلي</p></div><div style="text-align:left"><div class="price">22 Pi</div><button class="add" onclick="add('بن يمني',22)">أضف +</button></div></div>
-<div class="card"><div><h3>بن بالشوكولاتة</h3><p>ثمن - 125 جرام - فاتح</p></div><div style="text-align:left"><div class="price">16 Pi</div><button class="add" onclick="add('بن بالشوكولاتة',16)">أضف +</button></div></div>
-<div class="card"><div><h3>بن بالبندق</h3><p>ثمن - 125 جرام - فاتح</p></div><div style="text-align:left"><div class="price">17 Pi</div><button class="add" onclick="add('بن بالبندق',17)">أضف +</button></div></div>
-<div class="card"><div><h3>بن بالفانيليا</h3><p>ثمن - 125 جرام - فاتح</p></div><div style="text-align:left"><div class="price">16 Pi</div><button class="add" onclick="add('بن بالفانيليا',16)">أضف +</button></div></div>
-<div class="card"><div><h3>بن بالهيل</h3><p>ثمن - 125 جرام - فاتح</p></div><div style="text-align:left"><div class="price">18 Pi</div><button class="add" onclick="add('بن بالهيل',18)">أضف +</button></div></div>
-<div class="card"><div><h3>بن فرنسي</h3><p>ثمن - 125 جرام - فاتح</p></div><div style="text-align:left"><div class="price">19 Pi</div><button class="add" onclick="add('بن فرنسي',19)">أضف +</button></div></div>
-<div class="card"><div><h3>بن إسبريسو</h3><p>ثمن - 125 جرام - فاتح</p></div><div style="text-align:left"><div class="price">18 Pi</div><button class="add" onclick="add('بن إسبريسو',18)">أضف +</button></div></div>
-</div>
-
-<div style="height:80px"></div>
-<div class="cart"><div><b>السلة:</b> <span id="count">0</span> منتج<br><b>الإجمالي: <span id="total">0</span> Pi</b></div><button onclick="pay()">ادفع بـ Pi</button></div>
-
-<script>
-let cart=[],total=0;
-function show(t){
-document.getElementById('drinks').classList.toggle('hidden',t!=='drinks');
-document.getElementById('beans').classList.toggle('hidden',t!=='beans');
-document.getElementById('btn-drinks').classList.toggle('active',t==='drinks');
-document.getElementById('btn-beans').classList.toggle('active',t==='beans');
-}
-function add(name,price){cart.push(name);total+=price;document.getElementById('count').innerText=cart.length;document.getElementById('total').innerText=total;}
-function onIncompletePayment(payment){ console.log(payment); }
-async function login(){
-  try{
-    const Pi = window.Pi;
-    if(!Pi){ alert('افتح التطبيق من داخل Pi Browser'); return; }
-    const auth = await Pi.authenticate(['username','payments'], onIncompletePayment);
-    document.getElementById('user-name').innerText = 'أهلا بيك يا ' + auth.user.username;
-  }catch(e){ alert('حاول تاني'); }
-}
-function pay(){if(total==0){alert('السلة فاضية');return;}alert('هتدفع '+total+' Pi');}
-</script>
-</body>
-</html>
+<div class="card"><div><h3>آيس لاتيه</h3><p>ساقع
