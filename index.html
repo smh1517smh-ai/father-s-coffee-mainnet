@@ -6,33 +6,65 @@
 <title>Father's Coffee</title>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Tahoma,Arial,sans-serif;background:#120b08;color:#fff8f2;padding-bottom:140px}
-.top{text-align:center;padding:18px 14px;background:#241812;border-bottom:1px solid #4a3329}
-.top .badge{background:#f5b971;color:#1a100c;font-size:12px;font-weight:bold;padding:6px 12px;border-radius:999px;display:inline-block}
-.top h1{font-size:28px;margin:10px 0 4px}
-.top p{font-size:13px;color:#e4cbb6;line-height:1.6}
-.hero{max-width:480px;margin:14px auto 0;padding:0 14px}
-.hero img{width:100%;border-radius:16px;border:1px solid #4a3329;display:block}
-.hero-note{text-align:center;font-size:12px;color:#d6b89f;margin-top:6px}
-.wrap{max-width:480px;margin:0 auto;padding:14px}
-.login{background:#241812;border:1px solid #4a3329;border-radius:16px;padding:14px;text-align:center}
-.btn-primary{background:#783af5;color:#fff;border:none;border-radius:12px;padding:13px;width:100%;font-size:15px;font-weight:bold;cursor:pointer}
-#status{font-size:13px;color:#f3d9c3;margin-top:8px;line-height:1.6}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.card2{background:#241812;border:1px solid #3d2a22;border-radius:16px;padding-bottom:12px;text-align:center}
-.card2 .emoji{font-size:40px;padding:14px 0 4px;background:#1a110d;border-radius:16px 16px 0 0}
-.card2 h3{font-size:15px;padding:6px 6px 2px}
-.card2 p{font-size:11px;color:#d6b89f;padding:0 8px;line-height:1.5;min-height:32px}
-.price{color:#f5b971;font-weight:bold;margin:6px 0}
-.add{margin:0 10px;width:calc(100% - 20px);background:#4b3126;color:#fff;border:1px solid #744c3b;border-radius:10px;padding:9px;cursor:pointer;font-weight:bold}
-.cart{position:fixed;bottom:0;left:0;right:0;background:#1f1410;border-top:2px solid #f5b971;padding:12px 16px;max-width:480px;margin:0 auto}
-.pay{background:#f5b971;color:#1a100c;border:none;width:100%;padding:13px;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer;margin-top:8px}
-.like-row{display:flex;justify-content:space-between;align-items:center;background:#1a110d;border:1px solid #432e25;border-radius:12px;padding:10px 12px;margin-top:10px}
-.like-row button{background:#3d2920;color:#ffd8b5;border:1px solid #744c3b;border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:bold}
+body{font-family:Tahoma;background:#120b08;color:#fff;padding:0;margin:0;padding-bottom:120px}
+.top{text-align:center;padding:20px;background:#241812}
+.badge{background:#f5b971;color:#000;font-size:12px;font-weight:bold;padding:6px 12px;border-radius:20px}
+h1{font-size:28px;margin:10px 0 5px}
+.sub{font-size:13px;color:#e4cbb6}
+.box{max-width:480px;margin:14px auto;padding:0 14px}
+.login{background:#241812;border:1px solid #4a3329;border-radius:14px;padding:14px;text-align:center}
+.btn{background:#783af5;color:#fff;border:none;border-radius:12px;padding:13px;width:100%;font-size:15px;font-weight:bold}
+#status{font-size:13px;margin-top:8px;color:#f3d9c3}
+.item{background:#241812;border:1px solid #3d2a22;border-radius:14px;padding:12px;margin-top:12px;display:flex;justify-content:space-between;align-items:center}
+.price{color:#f5b971;font-weight:bold}
+.add{background:#4b3126;color:#fff;border:1px solid #744c3b;border-radius:10px;padding:8px 12px;cursor:pointer}
+.cart{position:fixed;bottom:0;left:0;right:0;background:#1f1410;border-top:2px solid #f5b971;padding:12px;max-width:480px;margin:auto}
+.pay{background:#f5b971;color:#000;border:none;width:100%;padding:12px;border-radius:12px;font-weight:bold;margin-top:8px}
 </style>
 </head>
 <body>
-
 <div class="top">
-<span class="badge">✦ Pi Mainnet •
+<span class="badge">Pi Mainnet - قهوة بابا</span>
+<h1>Father's Coffee ☕</h1>
+<p class="sub">من السبرتاية لأفخم مكن قهوة</p>
+</div>
+
+<div class="box">
+<div class="login">
+<button id="pi-login-btn" class="btn" type="button">تسجيل الدخول عبر Pi</button>
+<div id="status">في انتظار تسجيل الدخول...</div>
+</div>
+
+<div class="item"><div><b>توليفة بابا</b><br><small>الخلطة الخاصة</small></div><div><div class="price">2.0 Pi</div><button class="add" onclick="addCart('توليفة بابا',2)">+ أضف</button></div></div>
+<div class="item"><div><b>قهوة تركي</b><br><small>مذاق شرقي</small></div><div><div class="price">1.5 Pi</div><button class="add" onclick="addCart('قهوة تركي',1.5)">+ أضف</button></div></div>
+<div class="item"><div><b>إسبريسو مزدوج</b><br><small>جرعة مركزة</small></div><div><div class="price">2.0 Pi</div><button class="add" onclick="addCart('إسبريسو',2)">+ أضف</button></div></div>
+<div class="item"><div><b>لاتيه بالحليب</b><br><small>حليب ناعم</small></div><div><div class="price">2.5 Pi</div><button class="add" onclick="addCart('لاتيه',2.5)">+ أضف</button></div></div>
+<div class="item"><div><b>كابتشينو</b><br><small>رغوة غنية</small></div><div><div class="price">2.2 Pi</div><button class="add" onclick="addCart('كابتشينو',2.2)">+ أضف</button></div></div>
+<div class="item"><div><b>آيس لاتيه بارد</b><br><small>مثلج منعش</small></div><div><div class="price">2.5 Pi</div><button class="add" onclick="addCart('آيس لاتيه',2.5)">+ أضف</button></div></div>
+</div>
+
+<div class="cart">
+<b>سلتك: <span id="cart-count">0</span></b> - <span id="cart-items">لسه مخترتش</span><br>
+<b>الإجمالي: <span id="cart-total">0 Pi</span></b>
+<button class="pay" onclick="checkout()">ادفع بـ Pi</button>
+</div>
+
+<script>
+let cCount=0, cTotal=0, cItems=[], currentUser=null;
+function addCart(n,p){cCount++;cTotal+=p;cItems.push(n);document.getElementById("cart-count").textContent=cCount;document.getElementById("cart-total").textContent=cTotal.toFixed(1)+" Pi";document.getElementById("cart-items").textContent=cItems.join(" - ");}
+function checkout(){if(!currentUser){alert("سجل دخول بـ Pi الأول");return;} if(cCount==0){alert("اختار مشروب");return;} alert("شكرا يا "+currentUser+" طلبك "+cTotal+" Pi");}
+const statusEl=document.getElementById("status");
+const loginBtn=document.getElementById("pi-login-btn");
+if(window.Pi){window.Pi.init({version:"2.0",sandbox:false});}
+loginBtn.addEventListener("click", async ()=>{
+  if(!window.Pi){statusEl.textContent="افتح من Pi Browser";return;}
+  statusEl.textContent="جاري الاتصال...";
+  try{
+    const a=await window.Pi.authenticate(["username"],()=>{});
+    currentUser=a?.user?.username||"مستخدم Pi";
+    statusEl.textContent="أهلا بيك يا "+currentUser;
+  }catch(e){statusEl.textContent="لم يكتمل: "+e.message;}
+});
+</script>
+</body>
+</html>
