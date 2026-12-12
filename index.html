@@ -3,35 +3,31 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Father's Coffee ☕</title>
+<title>Father's Coffee</title>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Tahoma,Arial,sans-serif;background:#120b08;color:#fff8f2;min-height:100vh;padding:0;padding-bottom:110px}
-.top{background:linear-gradient(180deg,#2e1a12,#1a100c);padding:22px 18px 18px;text-align:center;border-bottom:1px solid #4a3329;position:sticky;top:0;z-index:10}
-.badge{display:inline-block;background:#f5b971;color:#1a100c;font-weight:bold;font-size:12px;padding:5px 12px;border-radius:999px}
+body{font-family:Tahoma,Arial,sans-serif;background:#120b08;color:#fff8f2;padding-bottom:140px}
+.top{text-align:center;padding:18px 14px;background:#241812;border-bottom:1px solid #4a3329}
+.top .badge{background:#f5b971;color:#1a100c;font-size:12px;font-weight:bold;padding:6px 12px;border-radius:999px;display:inline-block}
 .top h1{font-size:28px;margin:10px 0 4px}
 .top p{font-size:13px;color:#e4cbb6;line-height:1.6}
-.wrap{max-width:480px;margin:0 auto;padding:16px}
-.login-card{background:#241812;border:1px solid #4a3329;border-radius:16px;padding:14px;margin-bottom:16px;text-align:center}
-#status{font-size:13px;color:#f3d9c3;margin-top:8px;line-height:1.6}
+.hero{max-width:480px;margin:14px auto 0;padding:0 14px}
+.hero img{width:100%;border-radius:16px;border:1px solid #4a3329;display:block}
+.hero-note{text-align:center;font-size:12px;color:#d6b89f;margin-top:6px}
+.wrap{max-width:480px;margin:0 auto;padding:14px}
+.login{background:#241812;border:1px solid #4a3329;border-radius:16px;padding:14px;text-align:center}
 .btn-primary{background:#783af5;color:#fff;border:none;border-radius:12px;padding:13px;width:100%;font-size:15px;font-weight:bold;cursor:pointer}
-.btn-primary:active{transform:scale(.98)}
-.filters{display:flex;gap:8px;margin:6px 0 14px}
-.filters button{flex:1;padding:10px;border-radius:999px;border:1px solid #4a3329;background:#241812;color:#e4cbb6;cursor:pointer;font-weight:bold}
-.filters button.active{background:#f5b971;color:#1a100c;border-color:#f5b971}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card2{background:#241812;border:1px solid #3d2a22;border-radius:16px;overflow:hidden;padding-bottom:12px}
-.card2 .emoji{font-size:42px;text-align:center;padding:16px 0 6px;background:#1a110d}
-.card2 h3{font-size:15px;text-align:center;padding:0 8px}
-.card2 p{font-size:11px;color:#d6b89f;text-align:center;padding:4px 8px;line-height:1.5;min-height:36px}
-.price{text-align:center;color:#f5b971;font-weight:bold;margin:4px 0 8px}
-.add-btn{display:block;margin:0 10px;width:calc(100% - 20px);background:#4b3126;color:#fff;border:1px solid #744c3b;border-radius:10px;padding:9px;cursor:pointer;font-weight:bold}
-.add-btn.added{background:#1a7a3a;border-color:#1a7a3a}
+#status{font-size:13px;color:#f3d9c3;margin-top:8px;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.card2{background:#241812;border:1px solid #3d2a22;border-radius:16px;padding-bottom:12px;text-align:center}
+.card2 .emoji{font-size:40px;padding:14px 0 4px;background:#1a110d;border-radius:16px 16px 0 0}
+.card2 h3{font-size:15px;padding:6px 6px 2px}
+.card2 p{font-size:11px;color:#d6b89f;padding:0 8px;line-height:1.5;min-height:32px}
+.price{color:#f5b971;font-weight:bold;margin:6px 0}
+.add{margin:0 10px;width:calc(100% - 20px);background:#4b3126;color:#fff;border:1px solid #744c3b;border-radius:10px;padding:9px;cursor:pointer;font-weight:bold}
 .cart{position:fixed;bottom:0;left:0;right:0;background:#1f1410;border-top:2px solid #f5b971;padding:12px 16px;max-width:480px;margin:0 auto}
-.cart b{font-size:14px}
-.cart small{color:#d6b89f;display:block;margin:2px 0 8px}
-.pay-btn{background:#f5b971;color:#1a100c;border:none;width:100%;padding:13px;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer}
+.pay{background:#f5b971;color:#1a100c;border:none;width:100%;padding:13px;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer;margin-top:8px}
 .like-row{display:flex;justify-content:space-between;align-items:center;background:#1a110d;border:1px solid #432e25;border-radius:12px;padding:10px 12px;margin-top:10px}
 .like-row button{background:#3d2920;color:#ffd8b5;border:1px solid #744c3b;border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:bold}
 </style>
@@ -39,54 +35,4 @@ body{font-family:Tahoma,Arial,sans-serif;background:#120b08;color:#fff8f2;min-he
 <body>
 
 <div class="top">
-  <span class="badge">✦ Pi Mainnet • قهوة بابا الأصلية</span>
-  <h1>Father's Coffee ☕</h1>
-  <p>قهوة معمولة بحب، من أبوك لـ Pi Network<br>اطلب، ادفع بـ Pi، واستمتع</p>
-</div>
-
-<div class="wrap">
-  <div class="login-card">
-    <button id="pi-login-btn" class="btn-primary">تسجيل الدخول عبر Pi</button>
-    <div id="status">في انتظار تسجيل الدخول بحساب Pi...</div>
-    <div class="like-row">
-      <button id="like-btn">👍 أعجبني (<span id="like-count">1</span>)</button>
-      <span id="like-message" style="font-size:12px;color:#e4cbb6">ادعم الصفحة بإعجابك</span>
-    </div>
-  </div>
-
-  <div class="filters">
-    <button class="active" onclick="filterMenu('all',this)">الكل ☕</button>
-    <button onclick="filterMenu('hot',this)">سخن 🔥</button>
-    <button onclick="filterMenu('cold',this)">بارد 🧊</button>
-  </div>
-
-  <div class="grid" id="menu"></div>
-</div>
-
-<div class="cart">
-  <b>🛒 سلتك: <span id="cart-count">0</span> مشروب</b>
-  <small id="cart-items">لسه مخترتش حاجة، اختار من المنيو فوق</small>
-  <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span>الإجمالي:</span><b style="color:#f5b971" id="cart-total">0 Pi</b></div>
-  <button class="pay-btn" onclick="checkout()">ادفع بـ Pi 🚀</button>
-</div>
-
-<script>
-const drinks=[
- {name:"توليفة بابا",desc:"الخلطة الخاصة الأصيلة",price:2.0,emoji:"☕",type:"hot",tag:"الأكثر طلباً"},
- {name:"قهوة تركي أصلية",desc:"مذاق شرقي غني",price:1.5,emoji:"🇹🇷",type:"hot"},
- {name:"إسبريسو مزدوج",desc:"جرعة مركزة كريمي",price:2.0,emoji:"⚡",type:"hot"},
- {name:"لاتيه بالحليب",desc:"إسبريسو + حليب ناعم",price:2.5,emoji:"🥛",type:"hot"},
- {name:"قهوة فرنسية",desc:"نكهة ناعمة وهادئة",price:1.8,emoji:"🇫🇷",type:"hot"},
- {name:"كابتشينو",desc:"رغوة كريمية غنية",price:2.2,emoji:"🍫",type:"hot"},
- {name:"آيس لاتيه بارد",desc:"إسبريسو مثلج منعش",price:2.5,emoji:"🧊",type:"cold"},
- {name:"آيس موكا",desc:"قهوة + شوكولاتة باردة",price:2.8,emoji:"🍫🧊",type:"cold"},
-];
-let cart={};
-let currentUser=null;
-const menuEl=document.getElementById("menu");
-function renderMenu(filter="all"){
-  menuEl.innerHTML="";
-  drinks.filter(d=>filter==="all"||d.type===filter).forEach((d,i)=>{
-    let idx=drinks.indexOf(d);
-    let inCart=cart[idx]||0;
-    menuEl.innerHTML+=`<div class="card2"><div class="emoji">${d.emoji}</div><h3>${d.name}</h3><p>${d.desc}</p><div class="price">${d.price} Pi</div><button class="add-btn ${inCart?'
+<span class="badge">✦ Pi Mainnet •
