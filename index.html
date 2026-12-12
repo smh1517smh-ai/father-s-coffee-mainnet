@@ -97,7 +97,30 @@ async function login(){
     document.getElementById('user-name').innerText = 'أهلا بيك يا ' + auth.user.username;
   }catch(e){ alert('حاول تاني'); }
 }
-function pay(){if(total==0){alert('السلة فاضية');return;}alert('هتدفع '+total+' Pi');}
+async function pay(){
+  if(total==0){ alert('السلة فاضية'); return; }
+  try{
+    if(!window.Pi){ alert('افتح التطبيق من داخل Pi Browser'); return; }
+    const amount = parseFloat(total.toFixed(2));
+    await window.Pi.createPayment({
+      amount: amount,
+      memo: 'طلب من قهوة بابا - ' + cart.join(' + '),
+      metadata: { items: cart, total: amount }
+    }, {
+      onReadyForServerApproval: function(paymentId){
+        alert('طلب الدفع اتعمل، رقم: ' + paymentId);
+      },
+      onReadyForServerCompletion: function(paymentId, txid){
+        alert('تم الدفع بنجاح! شكرا ليك');
+        cart=[]; total=0;
+        document.getElementById('count').innerText=0;
+        document.getElementById('total').innerText=0;
+      },
+      onCancel: function(){ alert('لغيت الدفع'); },
+      onError: function(err){ alert('في مشكلة في الدفع: ' + err); }
+    });
+  }catch(e){ alert('سجل دخول الأول وبعدين ادفع'); }
+}
 </script>
 </body>
 </html>
