@@ -36,16 +36,16 @@ body{margin:0;background:#F5EFE6;color:#2B1A0E}
 <div class="header">
 <button class="lang" onclick="toggleLang()">English</button>
 <h1>Father's Coffee</h1>
-<p data-ar="قهوة بابا" data-en="Father's Coffee">قهوة بابا</p>
+<p>قهوة بابا</p>
 <div class="pi">Pi Mainnet</div>
 </div>
 <div class="login">
-<div id="user-name" data-ar="سجل دخولك عشان تطلب" data-en="Login to order">سجل دخولك عشان تطلب</div>
-<button onclick="login()" data-ar="تسجيل الدخول عبر Pi" data-en="Login with Pi">تسجيل الدخول عبر Pi</button>
+<div id="user-name">سجل دخولك عشان تطلب</div>
+<button onclick="login()">تسجيل الدخول عبر Pi</button>
 </div>
 <div class="tabs">
-<button id="btn-drinks" class="active" onclick="show('drinks')" data-ar="☕ ركن المشروبات" data-en="☕ Drinks">☕ ركن المشروبات</button>
-<button id="btn-beans" onclick="show('beans')" data-ar="🫘 ركن البن - كله فاتح" data-en="🫘 Beans - All Light Roast">🫘 ركن البن - كله فاتح</button>
+<button id="btn-drinks" class="active" onclick="show('drinks')">☕ ركن المشروبات</button>
+<button id="btn-beans" onclick="show('beans')">🫘 ركن البن - كله فاتح</button>
 </div>
 <div id="drinks" class="section">
 <div class="card"><div><h3>قهوة تركي</h3><p>على السبرتاية - وش مظبوط</p></div><div style="text-align:left"><div class="price">1.5 Pi</div><button class="pay" onclick="payOne('قهوة تركي',1.5)">ادفع بـ Pi</button></div></div>
@@ -71,4 +71,16 @@ body{margin:0;background:#F5EFE6;color:#2B1A0E}
 <div>جرب الدفع التجريبي - للـ Testnet فقط</div><br>
 <button onclick="sendReward()">Claim 0.1 Test-Pi Reward</button>
 </div>
-<div class="footer"><a href
+<div class="footer"><a href="/privacy">Privacy</a> | <a href="/terms">Terms</a></div>
+<script>
+let curLang = 'ar';
+function toggleLang(){
+  curLang = curLang === 'ar' ? 'en' : 'ar';
+  document.documentElement.lang = curLang;
+  document.documentElement.dir = curLang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelector('.lang').innerText = curLang === 'ar' ? 'English' : 'عربي';
+  document.querySelectorAll('[data-ar]').forEach(el => { el.innerText = curLang === 'ar' ? el.getAttribute('data-ar') : el.getAttribute('data-en'); });
+}
+function show(t){
+  document.getElementById('drinks').classList.toggle('hidden',t!=='drinks');
+  document.getElementBy
