@@ -5,48 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Father's Coffee - قهوة بابا</title>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
-<style>
-*{box-sizing:border-box;font-family:Tahoma,Arial}
-body{margin:0;background:#F5EFE6;color:#2B1A0E}
-.header{background:#2B1A0E;color:#F5EFE6;text-align:center;padding:20px 10px 16px;position:relative}
-.header h1{margin:0;font-size:28px}
-.header p{margin:4px 0 0;font-size:18px;color:#D9B36A}
-.pi{font-size:12px;background:#D9B36A;color:#2B1A0E;display:inline-block;padding:4px 10px;border-radius:20px;margin-top:10px;font-weight:bold}
-.lang{position:absolute;top:12px;left:12px;background:#D9B36A;color:#2B1A0E;border:0;padding:7px 12px;border-radius:20px;font-weight:bold;cursor:pointer}
-.login{margin:14px;background:#fff;border:1px solid #E8DCC8;border-radius:14px;padding:14px;text-align:center}
-.login button{background:#2B1A0E;color:#fff;border:0;padding:12px;width:100%;border-radius:10px;font-size:16px;font-weight:bold}
-.tabs{display:flex;gap:10px;padding:0 14px}
-.tabs button{flex:1;padding:13px;border:0;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;background:#E8DCC8;color:#2B1A0E}
-.tabs button.active{background:#2B1A0E;color:#F5EFE6}
-.section{padding:14px}
-.card{background:#fff;border:1px solid #E8DCC8;border-radius:16px;padding:14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
-.card h3{margin:0;font-size:17px}
-.card p{margin:5px 0 0;color:#7A6A58;font-size:13px}
-.price{color:#B48A2F;font-weight:bold;font-size:16px}
-.pay{background:#2B1A0E;color:#fff;border:0;padding:10px 14px;border-radius:20px;margin-top:8px;font-weight:bold}
-.note{text-align:center;color:#7A6A58;font-size:13px}
-.hidden{display:none}
-.reward{margin:14px;background:#FFF3D6;border:1px dashed #B48A2F;border-radius:14px;padding:14px;text-align:center}
-.reward button{background:#6b3f1d;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-weight:bold}
-.footer{text-align:center;padding:14px;font-size:12px;color:#7A6A58}
-.footer a{color:#2B1A0E}
-</style>
+<style>*{box-sizing:border-box;font-family:Tahoma,Arial}body{margin:0;background:#F5EFE6;color:#2B1A0E}.header{background:#2B1A0E;color:#F5EFE6;text-align:center;padding:20px 10px 16px;position:relative}.header h1{margin:0;font-size:28px}.header p{margin:4px 0 0;font-size:18px;color:#D9B36A}.pi{font-size:12px;background:#D9B36A;color:#2B1A0E;display:inline-block;padding:4px 10px;border-radius:20px;margin-top:10px;font-weight:bold}.lang{position:absolute;top:12px;left:12px;background:#D9B36A;color:#2B1A0E;border:0;padding:7px 12px;border-radius:20px;font-weight:bold;cursor:pointer}.login{margin:14px;background:#fff;border:1px solid #E8DCC8;border-radius:14px;padding:14px;text-align:center}.login button{background:#2B1A0E;color:#fff;border:0;padding:12px;width:100%;border-radius:10px;font-size:16px;font-weight:bold}.tabs{display:flex;gap:10px;padding:0 14px}.tabs button{flex:1;padding:13px;border:0;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;background:#E8DCC8;color:#2B1A0E}.tabs button.active{background:#2B1A0E;color:#F5EFE6}.section{padding:14px}.card{background:#fff;border:1px solid #E8DCC8;border-radius:16px;padding:14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}.card h3{margin:0;font-size:17px}.card p{margin:5px 0 0;color:#7A6A58;font-size:13px}.price{color:#B48A2F;font-weight:bold;font-size:16px}.pay{background:#2B1A0E;color:#fff;border:0;padding:10px 14px;border-radius:20px;margin-top:8px;font-weight:bold}.note{text-align:center;color:#7A6A58;font-size:13px}.hidden{display:none}.reward{margin:14px;background:#FFF3D6;border:1px dashed #B48A2F;border-radius:14px;padding:14px;text-align:center}.reward button{background:#6b3f1d;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-weight:bold}.footer{text-align:center;padding:14px;font-size:12px;color:#7A6A58}.footer a{color:#2B1A0E}</style>
 </head>
 <body>
-<div class="header">
-<button class="lang" onclick="toggleLang()">English</button>
-<h1>Father's Coffee</h1>
-<p data-ar="قهوة بابا" data-en="Father's Coffee">قهوة بابا</p>
-<div class="pi">Pi Mainnet</div>
-</div>
-<div class="login">
-<div id="user-name" data-ar="سجل دخولك عشان تطلب" data-en="Login to order">سجل دخولك عشان تطلب</div>
-<button onclick="login()" data-ar="تسجيل الدخول عبر Pi" data-en="Login with Pi">تسجيل الدخول عبر Pi</button>
-</div>
-<div class="tabs">
-<button id="btn-drinks" class="active" onclick="show('drinks')" data-ar="☕ ركن المشروبات" data-en="☕ Drinks">☕ ركن المشروبات</button>
-<button id="btn-beans" onclick="show('beans')" data-ar="🫘 ركن البن - كله فاتح" data-en="🫘 Beans - All Light Roast">🫘 ركن البن - كله فاتح</button>
-</div>
+<div class="header"><button class="lang" onclick="toggleLang()">English</button><h1>Father's Coffee</h1><p data-ar="قهوة بابا" data-en="Father's Coffee">قهوة بابا</p><div class="pi">Pi Mainnet</div></div>
+<div class="login"><div id="user-name" data-ar="سجل دخولك عشان تطلب" data-en="Login to order">سجل دخولك عشان تطلب</div><br><button onclick="login()" data-ar="تسجيل الدخول عبر Pi" data-en="Login with Pi">تسجيل الدخول عبر Pi</button></div>
+<div class="tabs"><button id="btn-drinks" class="active" onclick="show('drinks')" data-ar="☕ ركن المشروبات" data-en="☕ Drinks">☕ ركن المشروبات</button><button id="btn-beans" onclick="show('beans')" data-ar="🫘 ركن البن - كله فاتح" data-en="🫘 Beans - All Light Roast">🫘 ركن البن - كله فاتح</button></div>
 <div id="drinks" class="section">
 <div class="card"><div><h3 data-ar="قهوة تركي" data-en="Turkish Coffee">قهوة تركي</h3><p data-ar="على السبرتاية - وش مظبوط" data-en="Traditional - Perfect foam">على السبرتاية - وش مظبوط</p></div><div style="text-align:left"><div class="price">1.5 Pi</div><button class="pay" onclick="payOne('قهوة تركي',1.5)" data-ar="ادفع بـ Pi" data-en="Pay with Pi">ادفع بـ Pi</button></div></div>
 <div class="card"><div><h3 data-ar="توليفة بابا" data-en="Father's Blend">توليفة بابا</h3><p data-ar="التوليفة الأصلية" data-en="Original Blend">التوليفة الأصلية</p></div><div style="text-align:left"><div class="price">2.0 Pi</div><button class="pay" onclick="payOne('توليفة بابا مشروب',2)" data-ar="ادفع بـ Pi" data-en="Pay with Pi">ادفع بـ Pi</button></div></div>
@@ -67,68 +31,17 @@ body{margin:0;background:#F5EFE6;color:#2B1A0E}
 <div class="card"><div><h3 data-ar="إثيوبي فاتح" data-en="Ethiopian Light">إثيوبي فاتح</h3><p>125g</p></div><div style="text-align:left"><div class="price">20 Pi</div><button class="pay" onclick="payOne('إثيوبي فاتح',20)" data-ar="ادفع بـ Pi" data-en="Pay with Pi">ادفع بـ Pi</button></div></div>
 <div class="card"><div><h3 data-ar="بن يمني فاتح" data-en="Yemeni Light">بن يمني فاتح</h3><p data-ar="ثمن - 125 جرام - أصلي" data-en="125g - Original">ثمن - 125 جرام - أصلي</p></div><div style="text-align:left"><div class="price">22 Pi</div><button class="pay" onclick="payOne('بن يمني',22)" data-ar="ادفع بـ Pi" data-en="Pay with Pi">ادفع بـ Pi</button></div></div>
 </div>
-<div class="reward">
-<div data-ar="جرب الدفع التجريبي - للـ Testnet فقط" data-en="Try Test Payment - Testnet Only">جرب الدفع التجريبي - للـ Testnet فقط</div><br>
-<button onclick="sendReward()" data-ar="Claim 0.1 Test-Pi Reward" data-en="Claim 0.1 Test-Pi Reward">Claim 0.1 Test-Pi Reward</button>
-</div>
+<div class="reward"><div data-ar="جرب الدفع التجريبي - للـ Testnet فقط" data-en="Try Test Payment - Testnet Only">جرب الدفع التجريبي - للـ Testnet فقط</div><br><button onclick="sendReward()" data-ar="Claim 0.1 Test-Pi Reward" data-en="Claim 0.1 Test-Pi Reward">Claim 0.1 Test-Pi Reward</button></div>
 <div class="footer"><a href="/privacy">Privacy</a> | <a href="/terms">Terms</a></div>
 <script>
-let curLang = 'ar';
-function toggleLang(){
-  curLang = curLang === 'ar' ? 'en' : 'ar';
-  document.documentElement.lang = curLang;
-  document.documentElement.dir = curLang === 'ar' ? 'rtl' : 'ltr';
-  document.querySelector('.lang').innerText = curLang === 'ar' ? 'English' : 'عربي';
-  document.querySelectorAll('[data-ar]').forEach(el => { el.innerText = curLang === 'ar' ? el.getAttribute('data-ar') : el.getAttribute('data-en'); });
-}
-function show(t){
-document.getElementById('drinks').classList.toggle('hidden',t!=='drinks');
-document.getElementById('beans').classList.toggle('hidden',t!=='beans');
-document.getElementById('btn-drinks').classList.toggle('active',t==='drinks');
-document.getElementById('btn-beans').classList.toggle('active',t==='beans');
-}
-function onIncompletePayment(p){ console.log(p); }
-async function login(){
-  try{
-    if(!window.Pi){ alert(curLang==='ar' ? 'افتح التطبيق من داخل Pi Browser' : 'Open in Pi Browser'); return; }
-    const auth = await window.Pi.authenticate(['username','payments'], onIncompletePayment);
-    document.getElementById('user-name').innerText = curLang==='ar' ? 'أهلا بيك يا ' + auth.user.username : 'Welcome ' + auth.user.username;
-  }catch(e){ alert(curLang==='ar' ? 'حاول تاني' : 'Try again'); }
-}
-async function payOne(name, price){
-  try{
-    if(!window.Pi){ alert('Open in Pi Browser'); return; }
-    const amount = parseFloat(Number(price).toFixed(2));
-    await window.Pi.createPayment({ amount: amount, memo: 'Father\'s Coffee - ' + name, metadata: { item: name, total: amount } }, {
-      onReadyForServerApproval: async function(id){
-        try{
-          const res = await fetch('/api/approve', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ paymentId: id }) });
-          console.log('approve:', res.status);
-        }catch(e){ console.log('approve error', e); }
-      },
-      onReadyForServerCompletion: async function(id, txid){
-        try{
-          await fetch('/api/complete', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ paymentId: id, txid: txid }) });
-        }catch(e){ console.log('complete error', e); }
-        alert(curLang==='ar' ? 'تم الدفع بنجاح! شكرا ليك' : 'Payment successful! Thank you');
-      },
-      onCancel: function(){ alert('Cancelled'); },
-      onError: function(err){ alert('Payment error: ' + err); }
-    });
-  }catch(e){ alert(curLang==='ar' ? 'سجل دخول الأول وبعدين ادفع' : 'Login first'); }
-}
-async function sendReward(){
-  try{
-    if(!window.Pi){ alert('Open in Pi Browser'); return; }
-    await window.Pi.createPayment({ amount: 0.1, memo: "Father's Coffee test reward", metadata: { type: "reward" } }, {
-      onReadyForServerApproval: (id) => console.log(id),
-      onReadyForServerCompletion: (id, txid) => alert("Done! " + txid),
-      onCancel: () => alert("Cancelled"),
-      onError: (e) => alert(e)
-    });
-  }catch(e){ alert(e); }
-}
-try{ if(window.Pi){ window.Pi.init({version:"2.0", sandbox:false}); } }catch(e){ console.log(e); }
+let curLang='ar';
+function toggleLang(){curLang=curLang==='ar'?'en':'ar';document.documentElement.lang=curLang;document.documentElement.dir=curLang==='ar'?'rtl':'ltr';document.querySelector('.lang').innerText=curLang==='ar'?'English':'عربي';document.querySelectorAll('[data-ar]').forEach(el=>{el.innerText=curLang==='ar'?el.getAttribute('data-ar'):el.getAttribute('data-en');});}
+function show(t){document.getElementById('drinks').classList.toggle('hidden',t!=='drinks');document.getElementById('beans').classList.toggle('hidden',t!=='beans');document.getElementById('btn-drinks').classList.toggle('active',t==='drinks');document.getElementById('btn-beans').classList.toggle('active',t==='beans');}
+function onIncompletePayment(p){console.log('incomplete',p);}
+async function login(){try{if(!window.Pi){alert(curLang==='ar'?'افتح التطبيق من داخل Pi Browser':'Open in Pi Browser');return;}const auth=await window.Pi.authenticate(['username','payments'],onIncompletePayment);document.getElementById('user-name').innerText=curLang==='ar'?'أهلا بيك يا '+auth.user.username:'Welcome '+auth.user.username;}catch(e){alert(curLang==='ar'?'حاول تاني':'Try again');}}
+async function payOne(name,price){try{if(!window.Pi){alert('Open in Pi Browser');return;}const amount=parseFloat(Number(price).toFixed(2));await window.Pi.createPayment({amount:amount,memo:"Father's Coffee - "+name,metadata:{item:name,total:amount}},{onReadyForServerApproval:async function(id){try{const r=await fetch('/api/approve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paymentId:id})});console.log('approve',r.status);if(!r.ok){console.log(await r.text());}}catch(e){console.log('approve error',e);}},onReadyForServerCompletion:async function(id,txid){try{await fetch('/api/complete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paymentId:id,txid:txid})});}catch(e){console.log('complete error',e);}alert(curLang==='ar'?'تم الدفع بنجاح! شكرا ليك':'Payment successful! Thank you');},onCancel:function(){alert('Cancelled');},onError:function(err){alert('Payment error: '+JSON.stringify(err));}});}catch(e){alert(curLang==='ar'?'سجل دخول الأول وبعدين ادفع':'Login first');}}
+async function sendReward(){try{if(!window.Pi){alert('Open in Pi Browser');return;}await window.Pi.createPayment({amount:0.1,memo:"Father's Coffee test reward",metadata:{type:"reward"}},{onReadyForServerApproval:(id)=>console.log(id),onReadyForServerCompletion:(id,txid)=>alert("Done! "+txid),onCancel:()=>alert("Cancelled"),onError:(e)=>alert(e)});}catch(e){alert(e);}}
+try{if(window.Pi){window.Pi.init({version:"2.0",sandbox:false});}}catch(e){console.log(e);}
 </script>
 </body>
-</html> 
+</html>
