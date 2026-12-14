@@ -33,21 +33,36 @@ body{margin:0;background:#F5EFE6;color:#2B1A0E}
 </style>
 </head>
 <body>
+
 <div class="header">
 <button class="lang" onclick="toggleLang()">English</button>
 <h1>Father's Coffee</h1>
-<p>قهوة بابا</p>
+<p data-ar="قهوة بابا" data-en="Father's Coffee">قهوة بابا</p>
 <div class="pi">Pi Mainnet</div>
 </div>
+
 <div class="login">
-<div id="user-name">سجل دخولك عشان تطلب</div>
-<button onclick="login()">تسجيل الدخول عبر Pi</button>
+<div id="user-name" data-ar="سجل دخولك عشان تطلب" data-en="Login to order">سجل دخولك عشان تطلب</div>
+<button onclick="login()" data-ar="تسجيل الدخول عبر Pi" data-en="Login with Pi">تسجيل الدخول عبر Pi</button>
 </div>
+
 <div class="tabs">
-<button id="btn-drinks" class="active" onclick="show('drinks')">☕ ركن المشروبات</button>
-<button id="btn-beans" onclick="show('beans')">🫘 ركن البن - كله فاتح</button>
+<button id="btn-drinks" class="active" onclick="show('drinks')" data-ar="☕ ركن المشروبات" data-en="☕ Drinks">☕ ركن المشروبات</button>
+<button id="btn-beans" onclick="show('beans')" data-ar="🫘 ركن البن - كله فاتح" data-en="🫘 Beans - All Light Roast">🫘 ركن البن - كله فاتح</button>
 </div>
+
 <div id="drinks" class="section">
-<div class="card"><div><h3>قهوة تركي</h3><p>على السبرتاية - وش مظبوط</p></div><div style="text-align:left"><div class="price">1.5 Pi</div><button class="pay" onclick="payOne('قهوة تركي',1.5)">ادفع بـ Pi</button></div></div>
-<div class="card"><div><h3>توليفة بابا</h3><p>التوليفة الأصلية</p></div><div style="text-align:left"><div class="price">2.0 Pi</div><button class="pay" onclick="payOne('توليفة بابا مشروب',2)">ادفع بـ Pi</button></div></div>
-<div class="card"><div><h
+<div class="card"><div><h3 data-ar="قهوة تركي" data-en="Turkish Coffee">قهوة تركي</h3><p data-ar="على السبرتاية - وش مظبوط" data-en="Traditional - Perfect foam">على السبرتاية - وش مظبوط</p></div><div style="text-align:left"><div class="price">1.5 Pi</div><button class="pay" onclick="payOne('قهوة تركي',1.5)" data-ar="ادفع بـ Pi" data-en="Pay with Pi">ادفع بـ Pi</button></div></div>
+<div class="card"><div><h3 data-ar="توليفة بابا" data-en="Father's Blend">توليفة بابا</h3><p data-ar="التوليفة الأصلية" data-en="Original Blend">التوليفة الأصلية</p></div><div style="text-align:left"><div class="price">2.0 Pi</div><button class="pay" onclick="payOne('توليفة بابا مشروب',2)" data-ar="ادفع بـ Pi" data-en="Pay with Pi">ادفع بـ Pi</button></div></div>
+<div class="card"><div><h3 data-ar="إسبريسو مزدوج" data-en="Double Espresso">إسبريسو مزدوج</h3><p data-ar="مركز وقوي" data-en="Strong & Concentrated">مركز وقوي</p></div><div style="text-align:left"><div class="price">2.0 Pi</div><button class="pay" onclick="payOne('إسبريسو مزدوج',2)" data-ar="ادفع بـ Pi" data-en="Pay with Pi">ادفع بـ Pi</button></div></div>
+<div class="card"><div><h3 data-ar="لاتيه" data-en="Latte">لاتيه</h3><p data-ar="قهوة + لبن" data-en="Coffee + Milk">قهوة + لبن</p></div><div style="text-align:left"><div class="price">2.5 Pi</div><button class="pay" onclick="payOne('لاتيه',2.5)" data-ar="ادفع بـ Pi" data-en="Pay with Pi">ادفع بـ Pi</button></div></div>
+<div class="card"><div><h3 data-ar="كابتشينو" data-en="Cappuccino">كابتشينو</h3><p data-ar="رغوة مظبوطة" data-en="Perfect Foam">رغوة مظبوطة</p></div><div style="text-align:left"><div class="price">2.5 Pi</div><button class="pay" onclick="payOne('كابتشينو',2.5)" data-ar="ادفع بـ Pi" data-en="Pay with Pi">ادفع بـ Pi</button></div></div>
+<div class="card"><div><h3 data-ar="موكا" data-en="Mocha">موكا</h3><p data-ar="قهوة + شوكولاتة" data-en="Coffee + Chocolate">قهوة + شوكولاتة</p></div><div style="text-align:left"><div class="price">3.0 Pi</div><button class="pay" onclick="payOne('موكا',3)" data-ar="ادفع بـ Pi" data-en="Pay with Pi">ادفع بـ Pi</button></div></div>
+<div class="card"><div><h3 data-ar="آيس لاتيه" data-en="Iced Latte">آيس لاتيه</h3><p data-ar="ساقع" data-en="Cold">ساقع</p></div><div style="text-align:left"><div class="price">2.5 Pi</div><button class="pay" onclick="payOne('آيس لاتيه',2.5)" data-ar="ادفع بـ Pi" data-en="Pay with Pi">ادفع بـ Pi</button></div></div>
+<div class="card"><div><h3 data-ar="شاي" data-en="Tea">شاي</h3><p data-ar="شاي مصري" data-en="Egyptian Tea">شاي مصري</p></div><div style="text-align:left"><div class="price">1.0 Pi</div><button class="pay" onclick="payOne('شاي',1)" data-ar="ادفع بـ Pi" data-en="Pay with Pi">ادفع بـ Pi</button></div></div>
+</div>
+
+<div id="beans" class="section hidden">
+<div class="note" data-ar="كل البن عندنا فاتح - بالثمن - 125 جرام" data-en="All beans are Light Roast - 125g">كل البن عندنا فاتح - بالثمن - 125 جرام</div><br>
+<div class="card"><div><h3 data-ar="توليفة بابا - بن" data-en="Father's Blend Beans">توليفة بابا - بن</h3><p data-ar="التوليفة الأصلية - فاتح" data-en="Original - Light">التوليفة الأصلية - فاتح</p></div><div style="text-align:left"><div class="price">14 Pi</div><button class="pay" onclick="payOne('توليفة بابا بن',14)" data-ar="ادفع بـ Pi" data-en="Pay with Pi">ادفع بـ Pi</button></div></div>
+<div class="card"><div><h3 data-ar="سادة فاتح" data-en="Plain Light">سادة فاتح</h3><p>125g</p></div><div style="text-align:left"><div class="price">10 Pi</div><button class="pay" onclick="payOne('سادة
