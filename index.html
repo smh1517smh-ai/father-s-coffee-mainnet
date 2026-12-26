@@ -841,6 +841,8 @@ SHOP.photos = {
     pay_retrying:   ['بنأكد الدفع…', 'Confirming the payment…'],
     pay_still_unconfirmed: ['لسه مش متأكد. جرّب تاني بعد شوية', 'Still unconfirmed. Try again in a moment'],
     pay_unconfirmed_short: ['فيه دفعة لسه بتتأكد، استنى شوية', 'A payment is still being confirmed, wait a moment'],
+    pay_diag_t:     ['سبب المشكلة (للمطوّر)', 'What went wrong (developer)'],
+    pay_auth_failed: ['مش قادر أتأكد من حساب Pi. اقفل التطبيق وافتحه تاني', 'Could not confirm your Pi account. Close the app and open it again'],
     enjoy:          ['بالف هنا', 'Enjoy'],
     pick_stars:     ['اختار كام نجمة الأول', 'Pick a star rating first'],
     thanks_rate:    ['شكراً لتقييمك', 'Thanks for rating'],
@@ -1316,6 +1318,8 @@ SHOP.photos = {
           '<button class="bigbtn" data-act="retryconfirm">' + esc(t('pay_retry_btn')) + '</button>'
         : '<button class="bigbtn" data-act="checkout" id="paybtn">' + esc(t('pay_btn')) + ' ' +
           pi() + money(total) + ' ' + esc(t('pay_btn_end')) + '</button>') +
+      (payDiag ? '<div class="note note-plain"><div><div class="b">' + esc(t('pay_diag_t')) + '</div>' +
+        '<div style="margin-top:6px;direction:ltr;text-align:left;font-size:12px;word-break:break-word">' + esc(payDiag) + '</div></div></div>' : '') +
       '<button class="ghost" data-act="clear">' + esc(t('clear_cart')) + '</button>' +
       '<div class="note note-plain"><div><div class="b">' + esc(t('pay_note')) + '</div></div></div>';
   }
@@ -1726,6 +1730,7 @@ SHOP.photos = {
   }
 
   var paying = false;
+  var payDiag = null;
 
   /* دفعة اتمت على البلوكشين بس السيرفر لسه ما أكدهاش. بنحتفظ بيها
      عشان العميل ما يدفعش تاني، وعشان نقدر نأكدها تاني بعدين. */
@@ -1745,6 +1750,18 @@ SHOP.photos = {
         var bp = findProduct(cart[bi].id);
         if (bp && bp.placeholder) { toast(t('tentative_block') + ' ' + nameOf(bp)); return; }
       }
+    }
+    if (!piAuthed) {
+      if (paying) return;
+      paying = true;
+      ensurePiAuth().then(function (ok) {
+        paying = false;
+        if (ok) { checkout(); return; }
+        payDiag = t('pay_auth_failed');
+        render();
+        toast(t('pay_auth_failed'));
+      });
+      return;
     }
 
     var total = cartTotal();
@@ -1789,8 +1806,10 @@ SHOP.photos = {
         onError: function (err) { paying = false; render(); toast(t('pay_error')); console.error(err); }
       });
     } catch (e) {
-      paying = false; render();
-      toast(t('pay_start'));
+      paying = false;
+      payDiag = (e && (e.message || e.toString())) || 'unknown error';
+      render();
+      toast(t('pay_start') + ': ' + payDiag);
       console.error(e);
     }
   }
@@ -1829,6 +1848,25 @@ SHOP.photos = {
         toast((lang === 'ar' ? 'أهلاً ' : 'Welcome ') + user);
       })
       .catch(function (e) { console.error(e); toast(t('login_fail')); });
+  }
+
+  /* Pi بيرجّع SDK جديد مع كل تحميل صفحة، وتصريح الجلسة بيضيع معاه.
+     من غير authenticate، createPayment بيرمى
+     'Cannot create a payment without "payments" scope'. */
+  var piAuthed = false;
+  function ensurePiAuth() {
+    return new Promise(function (resolve) {
+      if (!window.Pi || typeof window.Pi.authenticate !== 'function') { resolve(false); return; }
+      try {
+        window.Pi.authenticate(['username', 'payments'], function (p) { console.log('incomplete', p); })
+          .then(function (auth) {
+            piAuthed = true;
+            if (auth && auth.user) { user = auth.user.username; save(K.user, user); save(K.uid, auth.user.uid || ''); }
+            resolve(true);
+          })
+          .catch(function (e) { piAuthed = false; console.error('pi auth failed', e); resolve(false); });
+      } catch (e) { piAuthed = false; console.error('pi auth threw', e); resolve(false); }
+    });
   }
 
   /* ============================================================
@@ -1946,6 +1984,11 @@ SHOP.photos = {
 
   if (!location.hash) location.hash = '#/store';
   render();
+
+  /* استعادة تصريح Pi لو المستخدم محفوظ من تحميل سابق. */
+  if (window.Pi && user) {
+    ensurePiAuth().then(function () { render(); });
+  }
 
   setInterval(function () { if (route().name === 'track') render(); }, 30000);
 
