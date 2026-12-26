@@ -833,6 +833,14 @@ SHOP.photos = {
     pay_error:      ['حصلت مشكلة في الدفع، جرب تاني', 'Something went wrong with the payment, try again'],
     pay_start:      ['مش قادر أبدأ الدفع', "Couldn't start the payment"],
     paid:           ['تم الدفع، طلبك وصل للمحل', 'Paid — your order is with the shop'],
+    tentative_view_only: ['للعرض بس', 'View only'],
+    tentative_block: ['فيه صنف سعره لسه مبدئي. شيله عشان تكمل الدفع:', 'One item still has a tentative price. Remove it to pay:'],
+    pay_unconfirmed_t: ['الدفع اتم، بس المحل لسه مأكدش', 'Payment went through, not confirmed yet'],
+    pay_unconfirmed_s: ['متدفعش تاني — رقم طلبك', 'Do not pay again — your order number'],
+    pay_retry_btn:  ['جرّب التأكيد تاني', 'Retry confirmation'],
+    pay_retrying:   ['بنأكد الدفع…', 'Confirming the payment…'],
+    pay_still_unconfirmed: ['لسه مش متأكد. جرّب تاني بعد شوية', 'Still unconfirmed. Try again in a moment'],
+    pay_unconfirmed_short: ['فيه دفعة لسه بتتأكد، استنى شوية', 'A payment is still being confirmed, wait a moment'],
     enjoy:          ['بالف هنا', 'Enjoy'],
     pick_stars:     ['اختار كام نجمة الأول', 'Pick a star rating first'],
     thanks_rate:    ['شكراً لتقييمك', 'Thanks for rating'],
@@ -841,7 +849,7 @@ SHOP.photos = {
     paying:         ['بيدفع...', 'Paying...']
   };
 
-  var K = { cart: 'fc_cart_v2', orders: 'fc_orders_v2', seq: 'fc_seq_v2', user: 'fc_user_v2', uid: 'fc_uid_v2', lang: 'fc_lang_v1' };
+  var K = { cart: 'fc_cart_v2', orders: 'fc_orders_v2', seq: 'fc_seq_v2', user: 'fc_user_v2', uid: 'fc_uid_v2', lang: 'fc_lang_v1', pending: 'fc_pending_v1' };
 
   function load(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -951,7 +959,7 @@ SHOP.photos = {
     var name, price;
     if (kind === 'drink') { var d = findDrink(id); if (!d) return; name = d.name; price = d.price; }
     else if (kind === 'bean') { var b = findBean(id), w = weightOf(variant); if (!b || !w) return; name = b.name; price = w.price; }
-    else if (kind === 'product') { var p = findProduct(id); if (!p) return; name = p.name; price = p.price; }
+    else if (kind === 'product') { var p = findProduct(id); if (!p || p.placeholder) return; name = p.name; price = p.price; }
     else if (kind === 'offer') { var o = findOffer(id); if (!o) return; name = o.title; price = o.price; }
     else return;
 
@@ -1258,7 +1266,9 @@ SHOP.photos = {
         (descOf(p) ? '<div class="ds">' + esc(descOf(p)) + '</div>' : '') +
         (p.placeholder ? '<span class="flag">' + esc(t('tentative')) + '</span>' : '') + '</div>' +
         '<div class="row"><span class="price">' + pi() + money(p.price) + '</span>' +
-        '<button class="add" data-act="add" data-kind="product" data-id="' + esc(p.id) + '" aria-label="add">' + icoPlus() + '</button></div></div>';
+        (p.placeholder
+          ? '<span class="flag" style="margin:0">' + esc(t('tentative_view_only')) + '</span>'
+          : '<button class="add" data-act="add" data-kind="product" data-id="' + esc(p.id) + '" aria-label="add">' + icoPlus() + '</button>') + '</div></div>';
     }).join('');
 
     return phead(t('products_title'), t('products_sub')) +
@@ -1300,8 +1310,12 @@ SHOP.photos = {
         '<div class="r"><span>' + esc(t('payment')) + '</span><b>' + esc(t('one_pi')) + '</b></div>' +
         '<div class="r tot"><span>' + esc(t('total')) + '</span><span class="v">' + pi() + money(total) + '</span></div>' +
       '</div>' +
-      '<button class="bigbtn" data-act="checkout" id="paybtn">' + esc(t('pay_btn')) + ' ' +
-        pi() + money(total) + ' ' + esc(t('pay_btn_end')) + '</button>' +
+      (pendingConfirm
+        ? '<div class="note"><div><div class="b">' + esc(t('pay_unconfirmed_t')) + '</div>' +
+          '<div style="margin-top:6px">' + esc(t('pay_unconfirmed_s')) + ' ' + esc(orderLabel(pendingConfirm.no)) + '</div></div></div>' +
+          '<button class="bigbtn" data-act="retryconfirm">' + esc(t('pay_retry_btn')) + '</button>'
+        : '<button class="bigbtn" data-act="checkout" id="paybtn">' + esc(t('pay_btn')) + ' ' +
+          pi() + money(total) + ' ' + esc(t('pay_btn_end')) + '</button>') +
       '<button class="ghost" data-act="clear">' + esc(t('clear_cart')) + '</button>' +
       '<div class="note note-plain"><div><div class="b">' + esc(t('pay_note')) + '</div></div></div>';
   }
@@ -1696,12 +1710,42 @@ SHOP.photos = {
       .catch(function (e) { console.error('api', url, e); return { error: String(e) }; });
   }
 
+  /* نفس النداء، بس بيرجّع حالة HTTP ونتيجة السيرفر مع بعض،
+     عشان ما نعتبرش الطلب مدفوع لمجرد إن النداء خلص. */
+  function postChecked(url, body) {
+    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) {
+        return r.text().then(function (txt) {
+          var data = {};
+          try { data = txt ? JSON.parse(txt) : {}; } catch (e2) { data = { raw: txt }; }
+          var ok = r.ok && !(data && (data.error || data.success === false));
+          return { ok: ok, status: r.status, body: data };
+        });
+      })
+      .catch(function (e) { return { ok: false, status: 0, body: { error: String(e) } }; });
+  }
+
   var paying = false;
+
+  /* دفعة اتمت على البلوكشين بس السيرفر لسه ما أكدهاش. بنحتفظ بيها
+     عشان العميل ما يدفعش تاني، وعشان نقدر نأكدها تاني بعدين. */
+  var pendingConfirm = load(K.pending, null);
+  function savePending(p) {
+    pendingConfirm = p || null;
+    try { if (p) save(K.pending, p); else localStorage.removeItem(K.pending); } catch (e) {}
+  }
 
   function checkout() {
     if (paying) return;
     if (!cart.length) { toast(t('cart_empty')); return; }
     if (!window.Pi) { toast(t('open_pi')); return; }
+    if (pendingConfirm) { toast(t('pay_unconfirmed_short')); return; }
+    for (var bi = 0; bi < cart.length; bi++) {
+      if (cart[bi].kind === 'product') {
+        var bp = findProduct(cart[bi].id);
+        if (bp && bp.placeholder) { toast(t('tentative_block') + ' ' + nameOf(bp)); return; }
+      }
+    }
 
     var total = cartTotal();
     var no = nextOrderNo();
@@ -1732,8 +1776,13 @@ SHOP.photos = {
       }, {
         onReadyForServerApproval: function (paymentId) { return post('/api/approve', { paymentId: paymentId }); },
         onReadyForServerCompletion: function (paymentId, txid) {
-          return post('/api/complete', { paymentId: paymentId, txid: txid }).then(function () {
-            finishOrder(no, snapshot, total, txid);
+          return postChecked('/api/complete', { paymentId: paymentId, txid: txid }).then(function (res) {
+            if (res.ok) { finishOrder(no, snapshot, total, txid); return; }
+            savePending({ no: no, paymentId: paymentId, txid: txid, lines: snapshot, total: total, ts: Date.now() });
+            paying = false;
+            render();
+            toast(t('pay_unconfirmed_short'));
+            console.error('complete failed', res);
           });
         },
         onCancel: function () { paying = false; render(); toast(t('pay_canceled')); },
@@ -1747,6 +1796,7 @@ SHOP.photos = {
   }
 
   function finishOrder(no, lines, total, txid) {
+    if (pendingConfirm) savePending(null);
     orders.unshift({
       no: no, ts: Date.now(), lines: lines, total: total,
       points: drinkPoints(lines), status: 'new', txid: txid || '', rating: null
@@ -1756,6 +1806,17 @@ SHOP.photos = {
     paying = false;
     toast(t('paid'));
     go('#/track/' + encodeURIComponent(no));
+  }
+
+  function retryConfirm() {
+    if (!pendingConfirm) return;
+    var pc = pendingConfirm;
+    toast(t('pay_retrying'));
+    postChecked('/api/complete', { paymentId: pc.paymentId, txid: pc.txid }).then(function (res) {
+      if (res.ok) { finishOrder(pc.no, pc.lines, pc.total, pc.txid); return; }
+      toast(t('pay_still_unconfirmed'));
+      console.error('retry complete failed', res);
+    });
   }
 
   function login() {
@@ -1815,6 +1876,7 @@ SHOP.photos = {
       return;
     }
     if (act === 'checkout') { checkout(); return; }
+    if (act === 'retryconfirm') { retryConfirm(); return; }
 
     if (act === 'received') {
       var o = orderByNo(target.getAttribute('data-no'));
